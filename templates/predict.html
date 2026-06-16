@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Crop Production Prediction</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="logo">
+    🌾 CropCast
+</div>
+
+<div class="container compact-form">
+
+    <h2>Crop Production Prediction</h2>
+
+    <form action="/predict" method="post">
+
+        <div class="form-grid">
+
+            <!-- State -->
+
+            <div>
+
+                <label>Select State</label>
+
+                <select id="state"
+                        name="state"
+                        required
+                        onchange="updateCrops()">
+
+                    <option value="" disabled selected>
+                        Choose State
+                    </option>
+
+                    {% for s in states %}
+
+                    <option value="{{ s }}">
+                        {{ s }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <!-- Season -->
+
+            <div>
+
+                <label>Select Season</label>
+
+                <select name="season" required>
+
+                    <option value="" disabled selected>
+                        Choose Season
+                    </option>
+
+                    {% for season in seasons %}
+
+                    <option value="{{ season }}">
+                        {{ season }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <!-- Crop -->
+
+            <div>
+
+                <label>Select Crop</label>
+
+                <select id="crop"
+                        name="crop"
+                        required>
+
+                    <option value="" disabled selected>
+                        Choose Crop
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- Area -->
+
+            <div>
+
+                <label>Area (Acres)</label>
+
+                <input type="number"
+                       name="area"
+                       min="1"
+                       placeholder="Enter Area in Acres"
+                       required>
+
+            </div>
+
+        </div>
+
+        <button class="btn">
+
+            Predict Production
+
+        </button>
+
+    </form>
+
+</div>
+
+<script>
+
+const stateCropDict =
+JSON.parse('{{ state_crop_dict | tojson | safe }}');
+
+function updateCrops() {
+
+    const state =
+    document.getElementById("state").value;
+
+    const cropSelect =
+    document.getElementById("crop");
+
+    cropSelect.innerHTML =
+    '<option value="" disabled selected>Choose Crop</option>';
+
+    stateCropDict[state].forEach(function(crop) {
+
+        let option =
+        document.createElement("option");
+
+        option.value = crop;
+
+        option.text = crop;
+
+        cropSelect.appendChild(option);
+
+    });
+
+}
+
+</script>
+
+</body>
+
+</html>

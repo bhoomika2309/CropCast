@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+```
+<title>Prediction Result</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="logo">
+    🌾 CropCast
+</div>
+
+<div class="container result-card">
+
+<h2>Crop Production Prediction</h2>
+
+<div class="big-result">
+
+    
+
+</div>
+
+<div class="unit-text">
+
+    Estimated Production Units
+
+</div>
+
+<div class="details">
+
+    <p><b>Crop:</b> {{ crop }}</p>
+
+    <p><b>State:</b> {{ state }}</p>
+
+    <p><b>Season:</b> {{ season }}</p>
+
+    <p><b>Area:</b> {{ area }} Acres</p>
+
+</div>
+
+<div class="result-message">
+
+    For your selected crop and land area,
+    the expected crop production is approximately
+
+    <b>{{ "{:,.0f}".format(result) }} tonnes</b>.
+
+</div>
+
+<div class="production-level">
+
+    {{ risk }}
+
+</div>
+
+<div class="result-message">
+
+    This crop is expected to produce
+    approximately
+
+    <b>{{ "{:,.0f}".format(result) }}</b>
+
+    tonnes under the selected conditions.
+
+</div>
+
+<br>
+
+<a href="/predict-page">
+
+    <button class="btn">
+
+        Try Another Prediction
+
+    </button>
+
+</a>
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>CropCast</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="logo">
+    🌾 CropCast
+</div>
+
+<div class="hero">
+
+    <h1>CropCast</h1>
+
+    <p>
+        Smart Crop Production Prediction
+        using Machine Learning
+    </p>
+
+    <a href="{{ url_for('predict_page') }}">
+
+        <button class="btn">
+            Start Prediction
+        </button>
+
+    </a>
+
+</div>
+
+<div class="info-section">
+
+    <h2 class="info-title">
+        About The Project
+    </h2>
+
+    <div class="features">
+
+        <div class="card">
+
+            <h3>📊</h3>
+
+            <h4>Production Prediction</h4>
+
+                <p>
+                Predicts expected crop production
+                using Machine Learning and
+                historical agricultural data.
+                </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>🌾</h3>
+
+            <h4>Crop Analysis</h4>
+
+            <p>
+                Helps farmers understand
+                crop productivity based on
+                land area and crop type.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>⚡</h3>
+
+            <h4>Fast Results</h4>
+
+            <p>
+                Generates crop predictions
+                instantly with a lightweight
+                regression model.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
